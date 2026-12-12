@@ -16,7 +16,7 @@ Tải về: https://danghhdang.github.io/lich-viet/ (trang ở `docs/` của nh�
 ## Nhánh
 
 - `v1`: bản cho người dùng.
-- `v2`: bản phát triển, có thêm nút gửi thử thông báo nhắc ngay trong trang sửa sự kiện.
+- `v2`: bản phát triển. `build.ps1` đọc tên nhánh: ở `v1` ra app người dùng, ở nhánh khác ra app riêng **Lịch Việt Dev** (`com.encorelich.dev`, icon có nhãn DEV, dữ liệu riêng) cài song song, có các nút gửi thử thông báo trong Cài đặt và trang sửa sự kiện.
 
 ## Build
 

@@ -13,12 +13,17 @@ $App   = "$Root\app"
 $Out   = "$Root\build"
 $Keystore = "$Root\keystore\encorelich.keystore"
 $KsPass = 'encorelich'
-$VersionCode = 31
-$VersionName = '1.0.28-dev'
-# The dev build (branch v2) is a separate app beside the users' one: package com.encorelich.dev, named
-# "Lich Viet Dev" with a DEV badge on its icon (app\res-dev overlays app\res), its own data, and the tools
-# meant for testing. Branch v1 builds with $Dev = $false.
-$Dev = $true
+$VersionCode = 32
+$VersionName = '1.0.29'
+# Branch v1 builds the users' app. Any other branch (v2) builds the dev app beside it: package
+# com.encorelich.dev, named "Lich Viet Dev" with a DEV badge on its icon (app\res-dev overlays app\res), its own
+# data, the test tools shown, and "-dev" after the version name. Read from git, so this file is the same on both
+# branches and merging never carries one branch's setting into the other. Outside git: the users' app.
+$Branch = ''
+try { $Branch = (& git -C $Root rev-parse --abbrev-ref HEAD 2>$null) } catch { $Branch = '' }
+$Dev = [bool]$Branch -and $Branch -ne 'v1'
+if ($Dev) { $VersionName += '-dev' }
+Write-Host ("Branch {0}: building {1} {2}" -f $Branch, $(if ($Dev) { 'Lich Viet Dev' } else { 'Lich Viet' }), $VersionName)
 
 function Invoke-Tool {
     param([string]$Exe, [string[]]$ToolArgs)

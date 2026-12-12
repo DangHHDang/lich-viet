@@ -100,10 +100,13 @@ public final class SettingsActivity extends Activity {
         r.addView(briefOn, Ui.weight(this, 3));
         r.addView(briefOff, Ui.weight(this, 3));
         column.addView(r);
-        column.addView(Ui.button(this, "Xem thử thông báo hôm nay", false, v -> {
-            Reminders.brief(this, true);
-            Ui.toast(this, "Đã gửi vào Hub");
-        }), Ui.fill(this, 8, 4));
+        // Dev build only, like the test reminder in the event editor: post today's note now.
+        if (Ui.dev(this)) {
+            column.addView(Ui.button(this, "Xem thử thông báo hôm nay", false, v -> {
+                Reminders.brief(this, true);
+                Ui.toast(this, "Đã gửi vào Hub");
+            }), Ui.fill(this, 8, 4));
+        }
 
         column.addView(Ui.section(this, "Tuần bắt đầu từ"));
         r = new LinearLayout(this);
