@@ -14,7 +14,7 @@ $Out   = "$Root\build"
 $Keystore = "$Root\keystore\encorelich.keystore"
 $KsPass = 'encorelich'
 $VersionCode = 30
-$VersionName = '1.0.28'
+$VersionName = '1.0.28-dev'
 
 function Invoke-Tool {
     param([string]$Exe, [string[]]$ToolArgs)

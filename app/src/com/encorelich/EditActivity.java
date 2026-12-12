@@ -164,6 +164,8 @@ public final class EditActivity extends Activity {
         column.addView(remindNote);
 
         column.addView(Ui.button(this, "Lưu", true, v -> save()), Ui.fill(this, 20, 6));
+        // Dev build: send this event's reminder to the Hub now, to see how it looks without waiting for it.
+        column.addView(Ui.button(this, "Gửi thử thông báo nhắc", false, v -> testReminder()), Ui.fill(this, 0, 6));
         if (existing) {
             TextView del = Ui.button(this, "Xóa sự kiện", false, v -> Ui.ask(this, "Xóa sự kiện này?", "«" + e.title
                     + "» sẽ bị xóa, kể cả mọi lần lặp.", "Xóa", () -> {
@@ -302,6 +304,17 @@ public final class EditActivity extends Activity {
     private void showChoices() {
         for (int i = 0; i < repeatChips.length; i++) Ui.chip(repeatChips[i], e.repeat == i);
         for (int i = 0; i < remindChips.length; i++) Ui.chip(remindChips[i], e.remind == Event.REMINDS[i]);
+    }
+
+    /** Posts the reminder of the event as it is filled in now, for the date set (today if that date is impossible). */
+    private void testReminder() {
+        Event t = e.copy();
+        t.title = name.getText().toString().trim();
+        if (t.title.isEmpty()) t.title = "Thử nhắc";
+        t.note = note.getText().toString().trim();
+        int jd = t.lunar && Lunar.toJd(t.d, t.m, t.y, t.leap) < 0 ? Reminders.todayJd() : t.startJd();
+        Reminders.notify(this, t, jd);
+        Ui.toast(this, "Đã gửi thông báo thử vào Hub");
     }
 
     private void save() {
