@@ -97,6 +97,18 @@ final class Store {
         save(c);
     }
 
+    /** Every event replaced by these (restoring a backup); new ids continue after the highest. */
+    static synchronized void replaceAll(Context c, List<Event> events) {
+        cache = new ArrayList<>();
+        long max = 0;
+        for (Event e : events) {
+            cache.add(e.copy());
+            max = Math.max(max, e.id);
+        }
+        prefs(c).edit().putLong(NEXT_ID, Math.max(prefs(c).getLong(NEXT_ID, 1), max + 1)).apply();
+        save(c);
+    }
+
     static boolean hasUid(Context c, String uid) {
         if (uid == null || uid.isEmpty()) return false;
         for (Event e : all(c)) if (uid.equals(e.uid)) return true;
@@ -111,5 +123,7 @@ final class Store {
             return;
         }
         prefs(c).edit().putString(EVENTS, a.toString()).commit();
+        // Every change is copied to the Download folder, so the events survive an uninstall or a new phone.
+        Backup.soon(c);
     }
 }

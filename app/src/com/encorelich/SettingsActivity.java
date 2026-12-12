@@ -23,7 +23,7 @@ public final class SettingsActivity extends Activity {
     private static final String FAMILY_URL = "https://danghhdang.github.io/";
 
     private LinearLayout column;
-    private TextView holidaysOn, holidaysOff, monday, sunday, briefOn, briefOff;
+    private TextView holidaysOn, holidaysOff, monday, sunday, briefOn, briefOff, backupStatus;
 
     @Override
     protected void onCreate(Bundle saved) {
@@ -116,6 +116,17 @@ public final class SettingsActivity extends Activity {
         r.addView(sunday, Ui.weight(this, 3));
         column.addView(r);
 
+        column.addView(Ui.section(this, "Sao lưu"));
+        TextView backupAbout = Ui.text(this, "Sự kiện và cài đặt tự được lưu vào " + Backup.place(this) + " mỗi khi "
+                + "bạn thêm, sửa hay xóa. Gỡ app hay đổi máy thì cài lại rồi bấm Khôi phục.", 13, Ui.MUTED);
+        backupAbout.setPadding(dp(4), 0, dp(4), dp(4));
+        column.addView(backupAbout);
+        backupStatus = Ui.text(this, "", 12, Ui.FAINT);
+        backupStatus.setPadding(dp(4), 0, dp(4), dp(6));
+        column.addView(backupStatus);
+        column.addView(Ui.button(this, "Sao lưu ngay", false, v -> backupNow()), Ui.fill(this, 4, 4));
+        column.addView(Ui.button(this, "Khôi phục từ bản sao lưu…", false, v -> chooseBackup()), Ui.fill(this, 4, 4));
+
         column.addView(Ui.section(this, "Chuyển lịch"));
         TextView about = Ui.text(this, "Ứng dụng trên BB10 không đọc được lịch của máy. Để mang lịch cũ sang, xuất file .ics "
                 + "từ Google Lịch trên máy tính, chép vào thẻ nhớ hoặc thư mục Download của máy, rồi bấm Nhập.", 13, Ui.MUTED);
@@ -164,7 +175,79 @@ public final class SettingsActivity extends Activity {
         show();
     }
 
+    private void showBackup() {
+        long at = Backup.lastAt(this);
+        backupStatus.setText(at == 0 ? "Chưa sao lưu lần nào trên máy này."
+                : "Lần gần nhất: " + Backup.when(at) + " · " + Backup.lastCount(this) + " sự kiện");
+    }
+
+    private void backupNow() {
+        new Thread(() -> {
+            String msg;
+            try {
+                File f = Backup.write(this);
+                msg = "Đã lưu " + Store.all(this).size() + " sự kiện vào " + f.getPath() + ".";
+            } catch (Exception e) {
+                msg = "Không lưu được: " + e.getMessage();
+            }
+            final String m = msg;
+            runOnUiThread(() -> {
+                showBackup();
+                Ui.ask(this, "Sao lưu", m, "Đóng", null, null);
+            });
+        }, "backup-now").start();
+    }
+
+    private void chooseBackup() {
+        final List<Backup.Found> found = Backup.find();
+        if (found.isEmpty()) {
+            Ui.ask(this, "Không thấy bản sao lưu", "Chép file LichViet-saoluu.json vào thư mục Download của máy rồi "
+                    + "thử lại.", "Đóng", null, null);
+            return;
+        }
+        final Dialog[] d = new Dialog[1];
+        LinearLayout box = Ui.card(this);
+        box.addView(Ui.text(this, "Chọn bản sao lưu", 18, Ui.TEXT));
+        for (final Backup.Found f : found) {
+            TextView t = Ui.button(this, f.file.getName() + "\n" + Backup.when(f.saved) + " · " + f.events + " sự kiện",
+                    false, v -> {
+                        d[0].dismiss();
+                        confirmRestore(f);
+                    });
+            t.setTextSize(13);
+            t.setGravity(Gravity.CENTER_VERTICAL);
+            box.addView(t, Ui.fill(this, 8, 0));
+        }
+        d[0] = Ui.dialog(this, box, ViewGroup.LayoutParams.WRAP_CONTENT);
+    }
+
+    private void confirmRestore(final Backup.Found f) {
+        int now = Store.all(this).size();
+        Ui.ask(this, "Khôi phục?", (now == 0 ? "" : "Toàn bộ " + now + " sự kiện hiện có sẽ được thay ")
+                + (now == 0 ? "Lấy lại " : "bằng ") + f.events + " sự kiện và cài đặt trong bản sao lưu ngày "
+                + Backup.when(f.saved) + ".", "Khôi phục", () -> restore(f), "Thôi");
+    }
+
+    private void restore(final Backup.Found f) {
+        new Thread(() -> {
+            String msg;
+            try {
+                msg = "Đã khôi phục " + Backup.restore(this, f.file) + " sự kiện.";
+            } catch (Exception e) {
+                msg = "Không đọc được bản sao lưu: " + e.getMessage();
+            }
+            final String m = msg;
+            // The look may have changed with the settings restored: rebuild this screen, then say how it went.
+            runOnUiThread(() -> {
+                Ui.load(this);
+                recreate();
+                Ui.toast(this, m);
+            });
+        }, "restore").start();
+    }
+
     private void show() {
+        showBackup();
         Ui.chip(briefOn, Store.brief(this));
         Ui.chip(briefOff, !Store.brief(this));
         Ui.chip(holidaysOn, Store.holidays(this));

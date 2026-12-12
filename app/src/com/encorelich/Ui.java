@@ -129,7 +129,7 @@ final class Ui {
         return b;
     }
 
-    static final int ICON_PLUS = 0, ICON_PREV = 1, ICON_NEXT = 2, ICON_GEAR = 3, ICON_INFO = 4;
+    static final int ICON_PLUS = 0, ICON_PREV = 1, ICON_NEXT = 2, ICON_GEAR = 3, ICON_INFO = 4, ICON_SEARCH = 5;
 
     /**
      * A square button with a drawn symbol (plus, chevron or gear), centred exactly: font glyphs such as "+" and "‹"
@@ -162,6 +162,11 @@ final class Ui {
                     float arm = 8 * unit;
                     canvas.drawLine(cx - arm, cy, cx + arm, cy, pen);
                     canvas.drawLine(cx, cy - arm, cx, cy + arm, pen);
+                } else if (kind == ICON_SEARCH) {
+                    // A magnifying glass: a ring up and left of centre, its handle down to the right.
+                    float r = 5.5f * unit, gx = cx - 1.8f * unit, gy = cy - 1.8f * unit, d = r * 0.7071f;
+                    canvas.drawCircle(gx, gy, r, pen);
+                    canvas.drawLine(gx + d, gy + d, cx + 7 * unit, cy + 7 * unit, pen);
                 } else if (kind == ICON_INFO) {
                     // A ring with an "i": a dot over a short stem.
                     canvas.drawCircle(cx, cy, 8.5f * unit, pen);
@@ -193,7 +198,7 @@ final class Ui {
         v.setOnClickListener(l);
         v.setBackground(background);
         v.setContentDescription(kind == ICON_PLUS ? "Thêm" : kind == ICON_PREV ? "Trước" : kind == ICON_NEXT ? "Sau"
-                : kind == ICON_INFO ? "Giới thiệu" : "Cài đặt");
+                : kind == ICON_INFO ? "Giới thiệu" : kind == ICON_SEARCH ? "Tìm sự kiện" : "Cài đặt");
         return v;
     }
 

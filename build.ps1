@@ -13,8 +13,8 @@ $App   = "$Root\app"
 $Out   = "$Root\build"
 $Keystore = "$Root\keystore\encorelich.keystore"
 $KsPass = 'encorelich'
-$VersionCode = 32
-$VersionName = '1.0.29'
+$VersionCode = 34
+$VersionName = '1.0.31'
 # Branch v1 builds the users' app. Any other branch (v2) builds the dev app beside it: package
 # com.encorelich.dev, named "Lich Viet Dev" with a DEV badge on its icon (app\res-dev overlays app\res), its own
 # data, the test tools shown, and "-dev" after the version name. Read from git, so this file is the same on both

@@ -23,9 +23,11 @@ import java.util.Locale;
  * calendar screen decides which day to show.
  */
 final class DayPage {
-    /** Asked to turn the page by a day: -1 back, 1 forward. */
-    interface Turn {
+    /** What the page's band asks for: turn by a day (-1 back, 1 forward), or choose a day to go to. */
+    interface Nav {
         void by(int delta);
+
+        void choose();
     }
 
     // The day's dress.
@@ -159,7 +161,7 @@ final class DayPage {
      * day, weekday, holidays, lunar day with its moon and can chi, and a saying at the foot. width is the page's
      * width in pixels, for the Christmas scene that spans it.
      */
-    void fill(LinearLayout bloc, int jd, int today, int width, final Turn turn) {
+    void fill(LinearLayout bloc, int jd, int today, int width, final Nav turn) {
         bloc.removeAllViews();
         int[] s = Lunar.date(jd);
         Lunar.Date l = Days.lunar(jd);
@@ -181,6 +183,10 @@ final class DayPage {
         TextView month = Ui.text(a, "THÁNG " + s[1] + " · " + s[2], 13, p.bandInk);
         month.setTypeface(Ui.BOLD);
         month.setGravity(Gravity.CENTER);
+        month.setPadding(0, dp(7), 0, dp(7));
+        // The month is a button too: it opens "Đi tới".
+        month.setClickable(true);
+        month.setOnClickListener(v -> turn.choose());
         top.addView(month, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         top.addView(Ui.icon(a, Ui.ICON_NEXT, p.bandInk, v -> turn.by(1)), new LinearLayout.LayoutParams(dp(40), dp(32)));
         bloc.addView(top);

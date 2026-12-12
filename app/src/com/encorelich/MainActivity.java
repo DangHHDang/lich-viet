@@ -217,23 +217,25 @@ public final class MainActivity extends Activity {
 
     // ---- top bar and month header ----
 
-    /** One low row: Ngày | Tháng, then Hôm nay, about, settings and +. */
+    /** One low row: Ngày | Tháng, then Hôm nay, search, about, settings and +. */
     private void topBar() {
         LinearLayout r = new LinearLayout(this);
         r.setGravity(Gravity.CENTER_VERTICAL);
         dayChip = Ui.chip(this, "Ngày", v -> setMode(true));
         monthChip = Ui.chip(this, "Tháng", v -> setMode(false));
         TextView todayChip = Ui.chip(this, "Hôm nay", v -> go(today));
-        // Three chips and three buttons only just fit the Q20's width: a little less padding leaves some room.
-        for (TextView chip : new TextView[] {dayChip, monthChip, todayChip}) chip.setPadding(dp(10), 0, dp(10), 0);
+        // Three chips and four buttons only just fit the Q20's width: a little less padding leaves some room.
+        for (TextView chip : new TextView[] {dayChip, monthChip, todayChip}) chip.setPadding(dp(8), 0, dp(8), 0);
         r.addView(dayChip, chipParams(0));
         r.addView(monthChip, chipParams(4));
         r.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1));
         r.addView(todayChip, chipParams(0));
-        r.addView(Ui.icon(this, Ui.ICON_INFO, false, v -> AboutDialog.show(this)), square(5));
+        r.addView(Ui.icon(this, Ui.ICON_SEARCH, false, v -> startActivity(new Intent(this, EventsActivity.class))),
+                square(4));
+        r.addView(Ui.icon(this, Ui.ICON_INFO, false, v -> AboutDialog.show(this)), square(4));
         r.addView(Ui.icon(this, Ui.ICON_GEAR, false, v -> startActivity(new Intent(this, SettingsActivity.class))),
-                square(5));
-        r.addView(Ui.icon(this, Ui.ICON_PLUS, true, v -> quickAdd("")), square(5));
+                square(4));
+        r.addView(Ui.icon(this, Ui.ICON_PLUS, true, v -> quickAdd("")), square(4));
         column.addView(r);
         topRow = r;
     }
@@ -245,7 +247,7 @@ public final class MainActivity extends Activity {
     }
 
     private LinearLayout.LayoutParams square(int leftDp) {
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(36), dp(36));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(34), dp(36));
         lp.leftMargin = dp(leftDp);
         return lp;
     }
@@ -268,6 +270,10 @@ public final class MainActivity extends Activity {
         subtitle.setEllipsize(TextUtils.TruncateAt.END);
         titles.addView(title);
         titles.addView(subtitle);
+        // The month's title opens "Đi tới": another month and year, or a lunar date over the coming years.
+        titles.setClickable(true);
+        titles.setBackground(Ui.press(this, 0x00000000, Ui.PRESSED, 12));
+        titles.setOnClickListener(v -> goTo());
         r.addView(titles, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         r.addView(Ui.icon(this, Ui.ICON_NEXT, false, v -> slideMonth(1)), new LinearLayout.LayoutParams(dp(36), dp(36)));
         r.setPadding(0, 0, 0, dp(2));
@@ -306,6 +312,14 @@ public final class MainActivity extends Activity {
         if (dayMode) blocSlide.slide(direction, () -> pick(jd));
         else if (s[1] != viewMonth || s[2] != viewYear) gridSlide.slide(direction, () -> pick(jd));
         else pick(jd);
+    }
+
+    /** "Đi tới": shows the chosen day (in its month on the grid, or its page). */
+    private void goTo() {
+        GoToDialog.show(this, today, selected, jd -> {
+            if (dayMode) go(jd);
+            else if (jd != selected) gridSlide.slide(jd > selected ? 1 : -1, () -> pick(jd));
+        });
     }
 
     private void slideMonth(final int delta) {
@@ -348,7 +362,17 @@ public final class MainActivity extends Activity {
 
     private void showPage() {
         int width = getResources().getDisplayMetrics().widthPixels - column.getPaddingLeft() - column.getPaddingRight();
-        dayPage.fill(bloc, selected, today, width, delta -> go(selected + delta));
+        dayPage.fill(bloc, selected, today, width, new DayPage.Nav() {
+            @Override
+            public void by(int delta) {
+                go(selected + delta);
+            }
+
+            @Override
+            public void choose() {
+                goTo();
+            }
+        });
     }
 
     // ---- what is shown ----

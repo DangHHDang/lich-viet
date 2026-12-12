@@ -32,8 +32,18 @@ final class Ics {
 
     private Ics() { }
 
+    /** Says whether a file (by its name in lower case) is wanted. */
+    interface Wanted {
+        boolean name(String lowerCase);
+    }
+
     /** .ics files in the usual folders, newest first. */
     static List<File> find() {
+        return find(name -> name.endsWith(".ics"));
+    }
+
+    /** Files in the usual folders whose name is wanted, newest first. */
+    static List<File> find(Wanted wanted) {
         LinkedHashSet<String> roots = new LinkedHashSet<>();
         roots.add(Environment.getExternalStorageDirectory().getPath());
         Collections.addAll(roots, ROOTS);
@@ -46,7 +56,7 @@ final class Ics {
                 if (files == null) continue;
                 for (File f : files) {
                     String key = f.getName() + "|" + f.length() + "|" + f.lastModified();
-                    if (f.isFile() && f.getName().toLowerCase(Locale.ROOT).endsWith(".ics") && seen.add(key)) out.add(f);
+                    if (f.isFile() && wanted.name(f.getName().toLowerCase(Locale.ROOT)) && seen.add(key)) out.add(f);
                 }
             }
         }

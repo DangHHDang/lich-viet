@@ -25,6 +25,7 @@
         </activity>
         <activity android:name=".EditActivity" android:windowSoftInputMode="stateHidden|adjustResize" />
         <activity android:name=".SettingsActivity" />
+        <activity android:name=".EventsActivity" android:windowSoftInputMode="stateHidden|adjustResize" />
 
         <receiver android:name=".Reminders">
             <intent-filter>
