@@ -5,78 +5,68 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lịch Việt cho BlackBerry 10</title>
 <meta name="description" content="Lịch âm dương Việt Nam cho BlackBerry 10: ngày âm, can chi, ngày lễ có hình theo dịp, sự kiện lặp theo âm lịch, nhắc qua Hub. Miễn phí, không cần mạng.">
-<!-- Plain CSS only: this page has to work in the old BlackBerry 10 browser. -->
+<!-- The look is shared by every app page (app-page.css); this page only sets its accent, vermilion red. -->
+<link rel="stylesheet" href="https://danghhdang.github.io/app-page.css">
 <style>
-body { background: #0e1014; color: #f2f3f5; font-family: sans-serif; margin: 0; padding: 20px 16px; line-height: 1.5; }
-.wrap { max-width: 520px; margin: 0 auto; }
-.top { text-align: center; }
-.top img { width: 96px; height: 96px; }
-h1 { font-size: 26px; margin: 10px 0 2px; }
-h2 { font-size: 17px; margin: 28px 0 8px; }
-p { margin: 8px 0; }
-.soft { color: #98a0ac; font-size: 14px; }
-.btn { display: block; margin: 18px 0 8px; padding: 15px; background: #e5483b; color: #ffffff; border-radius: 28px;
-       font-weight: bold; font-size: 18px; text-align: center; text-decoration: none; }
-a { color: #ff7a6b; }
-ol, ul { padding-left: 22px; margin: 8px 0; }
-li { margin: 7px 0; }
-.home { margin: 0 0 6px; font-size: 14px; }
-.home a { color: #98a0ac; text-decoration: none; }
+.hero { background: #12151b;
+        background: -webkit-radial-gradient(50% 0%, circle, rgba(229, 72, 59, 0.32), rgba(18, 21, 27, 0) 65%), #12151b;
+        background: radial-gradient(circle at 50% 0%, rgba(229, 72, 59, 0.32), rgba(18, 21, 27, 0) 65%), #12151b; }
+.btn { background: #e5483b; color: #ffffff; }
+a, .steps li:before { color: #ff7a6b; }
+.feat li:before { background: #e5483b; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <p class="home"><a href="https://danghhdang.github.io/">&lsaquo; Họ Encore</a></p>
-  <div class="top">
-    <img src="icon.png" alt="">
-    <h1>Lịch Việt</h1>
-    <p class="soft">Lịch âm dương Việt Nam cho BlackBerry 10</p>
-    <p class="soft">Từ tác giả của <a href="https://danghhdang.github.io/encore-music/">Encore Music</a></p>
+  <div class="bar">
+    <a class="fam" href="https://danghhdang.github.io/"><span class="dots"><i class="d1"></i><i class="d2"></i><i class="d3"></i></span>Họ Encore</a>
+    <a class="src" href="https://github.com/DangHHDang/lich-viet">Mã nguồn</a>
   </div>
 
-  <a class="btn" href="LichViet-1.0.28.apk">Tải về</a>
-  <p class="soft top">Phiên bản 1.0.28 &middot; 1,1 MB &middot; miễn phí</p>
+  <div class="hero">
+    <img class="appicon" src="icon.png" alt="">
+    <h1>Lịch Việt</h1>
+    <p class="lead">Lịch âm dương Việt Nam cho BlackBerry 10</p>
+    <p class="by">Từ tác giả của <a href="https://danghhdang.github.io/encore-music/">Encore Music</a></p>
+    <div class="pills"><span class="pill">Phiên bản 1.0.28</span><span class="pill">1,1 MB</span><span class="pill">Miễn phí</span><span class="pill">Không cần mạng</span></div>
+    <a class="btn" href="LichViet-1.0.28.apk">Tải về</a>
+    <p class="req">BB10 10.3 trở lên &middot; đã thử trên BlackBerry Classic (Q20)</p>
+  </div>
 
-  <h2>Yêu cầu</h2>
-  <ul>
-    <li>BlackBerry chạy <b>BB10 10.3</b> trở lên.</li>
-    <li>Đã thử trên BlackBerry Classic (Q20). Các máy khác chưa được thử.</li>
+  <h2>TÍNH NĂNG</h2>
+  <ul class="feat">
+    <li><b>Tờ lịch ngày như lịch bloc</b>Ngày âm có hình trăng, can chi năm tháng ngày, tiết khí, mỗi ngày một câu ca dao, tục ngữ hoặc danh ngôn.</li>
+    <li><b>Ngày lễ có hình theo dịp</b>Tết, ông Công ông Táo, Giỗ Tổ, Trung thu, Vu Lan, 30/4, 2/9, Noel&hellip; mỗi dịp một màu giấy và một hình riêng; ngày thường có hoa của tháng.</li>
+    <li><b>Sự kiện theo âm lịch</b>Giỗ, rằm, mùng 1 lặp đúng ngày âm. Thêm nhanh bằng một dòng: &ldquo;Giỗ ông 12/3 âm&rdquo;, &ldquo;họp 9h thứ 2&rdquo;.</li>
+    <li><b>Nhắc lịch trong Hub</b>Nhắc đúng giờ; 7:00 sáng ngày lễ, mùng 1, rằm hay ngày có sự kiện, Hub báo kèm một lời chúc.</li>
+    <li><b>Lịch tháng, vuốt để lật</b>Lịch tháng có ngày âm; vuốt hoặc dùng trackpad để lật ngày, lật tháng.</li>
+    <li><b>Mang lịch cũ sang</b>Nhập file .ics (xuất từ Google Lịch) và xuất ra .ics.</li>
+    <li><b>Giao diện theo ý bạn</b>Tối hoặc Sáng, 6 màu chủ đạo.</li>
   </ul>
 
-  <h2>Cách cài</h2>
-  <ol>
+  <h2>CÁCH CÀI</h2>
+  <ol class="steps">
     <li>Mở trang này bằng trình duyệt trên điện thoại, bấm <b>Tải về</b>.</li>
     <li>Mở file vừa tải trong mục Tải xuống (Downloads) và chọn cài đặt.</li>
     <li>Nếu máy không cho cài, vào Cài đặt &rarr; App Manager &rarr; Installing Apps và cho phép cài ứng dụng từ nguồn khác.</li>
     <li>Có bản mới thì tải về và cài đè, sự kiện của bạn vẫn giữ nguyên.</li>
   </ol>
 
-  <h2>Tính năng</h2>
-  <ul>
-    <li>Tờ lịch ngày như lịch bloc: ngày âm có hình trăng, can chi năm tháng ngày, tiết khí, mỗi ngày một câu ca dao, tục ngữ hoặc danh ngôn</li>
-    <li>Ngày lễ Việt Nam, mỗi dịp một màu giấy và một hình riêng: Tết, ông Công ông Táo, Giỗ Tổ, Trung thu, Vu Lan, 30/4, 2/9, Noel&hellip;; ngày thường có hoa của tháng</li>
-    <li>Lịch tháng có ngày âm; vuốt hoặc dùng trackpad để lật ngày, lật tháng</li>
-    <li>Sự kiện lặp theo âm lịch (giỗ, rằm, mùng 1) hoặc dương lịch; thêm nhanh bằng một dòng như &ldquo;Giỗ ông 12/3 âm&rdquo;, &ldquo;họp 9h thứ 2&rdquo;</li>
-    <li>Nhắc lịch trong Hub; 7:00 sáng ngày lễ, mùng 1, rằm hay ngày có sự kiện, Hub báo kèm một lời chúc</li>
-    <li>Nhập lịch cũ từ file .ics (xuất từ Google Lịch) và xuất ra .ics</li>
-    <li>Giao diện Tối hoặc Sáng, 6 màu chủ đạo</li>
-    <li>Không cần mạng: mọi thứ tính và lưu ngay trên máy</li>
-  </ul>
+  <h2>QUYỀN APP XIN</h2>
+  <div class="box">
+    <p><b>Bộ nhớ</b>: chỉ để nhập và xuất file lịch .ics khi bạn bấm.</p>
+    <p><b>Khởi động cùng máy</b>: để đặt lại giờ nhắc sau khi máy khởi động lại.</p>
+    <p><b>Rung</b>: để thông báo nhắc rung theo cài đặt của máy.</p>
+  </div>
+  <div class="note">App không đọc được lịch có sẵn của BB10; muốn mang lịch cũ sang thì dùng file .ics. Lịch âm tính theo thuật toán thiên văn của Hồ Ngọc Đức, giờ Việt Nam (UTC+7).</div>
 
-  <h2>Quyền app xin</h2>
-  <ul>
-    <li><b>Bộ nhớ</b>: chỉ để nhập và xuất file lịch .ics khi bạn bấm.</li>
-    <li><b>Khởi động cùng máy</b>: để đặt lại giờ nhắc sau khi máy khởi động lại.</li>
-    <li><b>Rung</b>: để thông báo nhắc rung theo cài đặt của máy.</li>
-  </ul>
-  <p class="soft">App không đọc được lịch có sẵn của BB10; muốn mang lịch cũ sang thì dùng file .ics. Lịch âm tính theo thuật toán thiên văn của Hồ Ngọc Đức, giờ Việt Nam (UTC+7).</p>
-
-  <h2>Cùng họ Encore</h2>
+  <h2>CÙNG HỌ ENCORE</h2>
   <!-- Filled from the shared list at danghhdang.github.io/apps.js; the link stays when scripts are off. -->
   <div id="encore-family" data-current="lich-viet">
     <p><a href="https://danghhdang.github.io/">Xem các app cùng họ Encore</a></p>
   </div>
-  <p class="soft">Tác giả: DangDHH &middot; <a href="https://github.com/DangHHDang/lich-viet">Mã nguồn</a></p>
+
+  <p class="foot">Tác giả: DangDHH &middot; <a href="https://github.com/DangHHDang/lich-viet">Mã nguồn trên GitHub</a></p>
 </div>
 <script src="https://danghhdang.github.io/apps.js"></script>
 </body>
