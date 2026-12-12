@@ -2,7 +2,8 @@
 warm red gradient, holding a white calendar sheet with two binder rings, a large day number and a gold crescent
 moon for the lunar calendar.
 
-    python make_icon.py <project folder>     writes app/res/drawable-{xhdpi,xxhdpi}/ic_launcher.png
+    python make_icon.py <project folder>     writes app/res/drawable-{xhdpi,xxhdpi}/ic_launcher.png, and the dev
+                                             build's icon with a DEV badge to app/res-dev/
 
 If art/app_icon.png exists (the user's own icon, made with Gemini: a red rounded square on white), that is used
 instead of the drawing: its red square is found, cut out with its rounded corners, and the white and the shadow
@@ -98,10 +99,23 @@ def from_art(path):
     return sq
 
 
+def dev_badge(img):
+    """The same icon with a dark DEV pill at its foot, for the dev build installed beside the users' app."""
+    out = img.copy()
+    d = ImageDraw.Draw(out)
+    w, h = S * 0.50, S * 0.20
+    box = ((S - w) / 2, S * 0.755, (S + w) / 2, S * 0.755 + h)
+    d.rounded_rectangle(box, radius=h / 2, fill=(22, 26, 34, 245), outline=(255, 210, 77, 255), width=int(S * 0.012))
+    d.text((S / 2, box[1] + h / 2), 'DEV', font=font(int(S * 0.135)), fill=(255, 210, 77, 255), anchor='mm')
+    return out
+
+
 def main():
     art = os.path.join(sys.argv[1] if sys.argv[1] != 'preview' else '.', 'art', 'app_icon.png')
     img = from_art(art) if os.path.exists(art) else icon()
     if len(sys.argv) >= 3 and sys.argv[1] == 'preview':
+        if len(sys.argv) > 3 and sys.argv[3] == 'dev':
+            img = dev_badge(img)
         sheet = Image.new('RGB', (760, 420), (24, 26, 32))
         ImageDraw.Draw(sheet).rectangle((0, 210, 760, 420), fill=(236, 238, 242))
         for row in range(2):
@@ -117,6 +131,9 @@ def main():
         out = os.path.join(root, 'app', 'res', folder)
         os.makedirs(out, exist_ok=True)
         img.resize((px, px), Image.LANCZOS).save(os.path.join(out, 'ic_launcher.png'), optimize=True)
+        dev = os.path.join(root, 'app', 'res-dev', folder)
+        os.makedirs(dev, exist_ok=True)
+        dev_badge(img).resize((px, px), Image.LANCZOS).save(os.path.join(dev, 'ic_launcher.png'), optimize=True)
     print('ok')
 
 

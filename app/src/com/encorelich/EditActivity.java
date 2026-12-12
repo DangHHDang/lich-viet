@@ -164,8 +164,10 @@ public final class EditActivity extends Activity {
         column.addView(remindNote);
 
         column.addView(Ui.button(this, "Lưu", true, v -> save()), Ui.fill(this, 20, 6));
-        // Dev build: send this event's reminder to the Hub now, to see how it looks without waiting for it.
-        column.addView(Ui.button(this, "Gửi thử thông báo nhắc", false, v -> testReminder()), Ui.fill(this, 0, 6));
+        // Dev build only: send this event's reminder to the Hub now, to see how it looks without waiting for it.
+        if (Ui.dev(this)) {
+            column.addView(Ui.button(this, "Gửi thử thông báo nhắc", false, v -> testReminder()), Ui.fill(this, 0, 6));
+        }
         if (existing) {
             TextView del = Ui.button(this, "Xóa sự kiện", false, v -> Ui.ask(this, "Xóa sự kiện này?", "«" + e.title
                     + "» sẽ bị xóa, kể cả mọi lần lặp.", "Xóa", () -> {

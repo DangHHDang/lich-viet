@@ -284,6 +284,11 @@ final class Ui {
         return d;
     }
 
+    /** True in the dev build, installed as com.encorelich.dev beside the users' app (see build.ps1). */
+    static boolean dev(Context c) {
+        return c.getPackageName().endsWith(".dev");
+    }
+
     /** The app's version name, for the about card and the settings' footer. */
     static String version(Context c) {
         try {

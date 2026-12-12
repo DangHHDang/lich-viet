@@ -1,4 +1,5 @@
 build/
+dist/
 # Signing key: keep a backup elsewhere. Losing it means updates must uninstall the app first.
 keystore/
 __pycache__/

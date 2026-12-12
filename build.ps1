@@ -13,8 +13,12 @@ $App   = "$Root\app"
 $Out   = "$Root\build"
 $Keystore = "$Root\keystore\encorelich.keystore"
 $KsPass = 'encorelich'
-$VersionCode = 30
+$VersionCode = 31
 $VersionName = '1.0.28-dev'
+# The dev build (branch v2) is a separate app beside the users' one: package com.encorelich.dev, named
+# "Lich Viet Dev" with a DEV badge on its icon (app\res-dev overlays app\res), its own data, and the tools
+# meant for testing. Branch v1 builds with $Dev = $false.
+$Dev = $true
 
 function Invoke-Tool {
     param([string]$Exe, [string[]]$ToolArgs)
@@ -30,10 +34,16 @@ New-Item -ItemType Directory -Force "$Out\gen", "$Out\classes", "$Out\dex" | Out
 
 Write-Host '[1/6] Compiling resources'
 Invoke-Tool "$Bt\aapt2.exe" @('compile', '--dir', "$App\res", '-o', "$Out\res.zip")
-Invoke-Tool "$Bt\aapt2.exe" @('link', '-o', "$Out\app.unaligned.apk", '-I', $AndroidJar,
+$linkArgs = @('link', '-o', "$Out\app.unaligned.apk", '-I', $AndroidJar,
     '--manifest', "$App\AndroidManifest.xml", '--java', "$Out\gen",
     '--min-sdk-version', '18', '--target-sdk-version', '18',
     '--version-code', "$VersionCode", '--version-name', $VersionName, "$Out\res.zip")
+if ($Dev) {
+    # Same code (R stays com.encorelich.R); only the installed package, the name and the icon differ.
+    Invoke-Tool "$Bt\aapt2.exe" @('compile', '--dir', "$App\res-dev", '-o', "$Out\res-dev.zip")
+    $linkArgs += @('-R', "$Out\res-dev.zip", '--rename-manifest-package', 'com.encorelich.dev')
+}
+Invoke-Tool "$Bt\aapt2.exe" $linkArgs
 
 Write-Host '[2/6] Compiling Java (against the API 18 android.jar, so newer APIs fail to compile)'
 $sources = @(Get-ChildItem -Recurse "$App\src", "$Out\gen" -Filter *.java | ForEach-Object { $_.FullName })
@@ -71,5 +81,13 @@ Invoke-Tool $java @('-jar', "$Bt\lib\apksigner.jar", 'sign', '--ks', $Keystore, 
 Write-Host '[6/6] Verifying'
 Invoke-Tool $java @('-jar', "$Bt\lib\apksigner.jar", 'verify', '--min-sdk-version', '17', "$Out\LichViet.apk")
 
+# The APK to install, named by app and version, in dist\ (kept between builds): the laptop server offers the
+# users' app and the dev app from there side by side, and a new name per version keeps the phone's browser from
+# handing back an old download. Only the newest of each app is kept.
+$Dist = "$Root\dist"
+$AppFile = if ($Dev) { 'LichVietDev' } else { 'LichViet' }
+New-Item -ItemType Directory -Force $Dist | Out-Null
+Remove-Item "$Dist\$AppFile-*.apk" -ErrorAction SilentlyContinue
+Copy-Item "$Out\LichViet.apk" "$Dist\$AppFile-$VersionName.apk"
 $apk = Get-Item "$Out\LichViet.apk"
 Write-Host ("Done: {0} ({1:N0} KB)" -f $apk.FullName, ($apk.Length / 1KB))
