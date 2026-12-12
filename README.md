@@ -11,6 +11,8 @@ Lịch âm dương Việt Nam cho BlackBerry 10 (Q20, Q10, Passport…), chạy 
 
 Lịch âm tính theo thuật toán thiên văn của Hồ Ngọc Đức, giờ Việt Nam (UTC+7).
 
+Tải về: https://danghhdang.github.io/lich-viet/ (trang ở `docs/` của nhánh `v1`).
+
 ## Nhánh
 
 - `v1`: bản cho người dùng.
