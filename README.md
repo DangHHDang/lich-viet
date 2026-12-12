@@ -7,6 +7,8 @@ Lịch âm dương Việt Nam cho BlackBerry 10 (Q20, Q10, Passport…), chạy 
 - Lịch tháng có ngày âm, vuốt hoặc dùng trackpad để lật ngày, lật tháng.
 - Sự kiện lặp theo âm lịch (giỗ, rằm, mùng 1) hoặc dương lịch; thêm nhanh bằng một dòng: "Giỗ ông 12/3 âm", "họp 9h thứ 2".
 - Nhắc lịch qua Hub; 7:00 sáng ngày lễ, mùng 1, rằm hay ngày có sự kiện, Hub báo kèm một lời chúc.
+- Danh sách mọi sự kiện có tìm kiếm (không cần gõ dấu), vuốt để xóa; "Đi tới" một tháng hay tra ngày âm qua 5 năm.
+- Sao lưu tự động vào `Download/LichViet-saoluu.json`, khôi phục trong Cài đặt.
 - Nhập và xuất lịch bằng file .ics; giao diện Tối hoặc Sáng, 6 màu chủ đạo.
 
 Lịch âm tính theo thuật toán thiên văn của Hồ Ngọc Đức, giờ Việt Nam (UTC+7).
